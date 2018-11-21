@@ -1,5 +1,5 @@
 ## How to create your Cordova app using Command Line Interface
-First you should create your app using the Cordova Command Line Interface (CLI). <br />
+First, you should create your app using the Cordova Command Line Interface (CLI). <br />
 To access CLI, launch **Terminal** (on Macs) or **Command** Prompt under **Accessories** (on PCs). 
 For more information, see the [official Cordova documentation](https://cordova.apache.org/docs/en/latest/guide/cli/index.html). <br />
 For instructions on how to install Cordova and SDKs on **OS X**, see [our wiki page](https://github.com/sabrinathai/ExperienceSampler/wiki/Setting-Up-Your-Development-Environment-on-OS-X-Machines). <br />
