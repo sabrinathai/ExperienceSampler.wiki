@@ -32,7 +32,7 @@ If you have added both platforms to one app and would like to remove one, you ca
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`$ cordova platform rm android`<br />
 
 ### Adding Plugins
-Finally, you should install the necessary plugins for Experience Sampler by typing the following commands in the CLI: 
+Finally, you should install the necessary plugins for Experience Sampler by typing the following commands in the CLI: <br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`$ cordova plugin add cordova-plugin-dialogs`<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`$ cordova plugin add cordova-plugin-splashscreen`<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`$ cordova plugin add cordova-plugin-vibration`<br />
