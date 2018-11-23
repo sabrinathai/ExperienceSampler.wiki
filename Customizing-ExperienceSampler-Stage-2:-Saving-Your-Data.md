@@ -81,7 +81,7 @@ saveDataLastPage:function() {
            error: function (request, error, textstatus) {
                       if (textstatus === "timeout"){
                                  $("#question").html("<h3>It looks like the server is currently overloaded. Please try resending your data later. Click on the button below, and we'll remind you in 30 minutes to try sending your data again. If problems persist, please contact the researchers (experiencesindailylife@gmail.com).</h3><br><button>Set Data Sending Reminder</button>");
-           $("#question button").click(function () {app.dataSendingNotif();localStore.snoozed=2;console.log("localStore.snoozed is " + localStore.snoozed);});    
+                                 $("#question button").click(function () {app.dataSendingNotif();localStore.snoozed=2;console.log("localStore.snoozed is " + localStore.snoozed);});    
            		}
            else {
                       console.log(error);
