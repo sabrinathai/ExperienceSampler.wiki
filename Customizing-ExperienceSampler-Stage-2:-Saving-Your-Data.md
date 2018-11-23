@@ -37,14 +37,15 @@ In the app, you simply need to specify the location (i.e., IP address or domain)
 
 ```
 	saveData:function() {
+		var storage = JSON.stringify(localStore);
+		var storage_save=JSON.parse(storage);	
 		$.ajax({
 			type: 'post',
 			url: 'IP address or domain name/data_collector.cgi',
-			data: localStore,
+			data: storage_save,
 			crossDomain: true,
 			success: function (result) {
 			var pid = localStore.participant_id, snoozed = localStore.snoozed;
-			localStore.clear();
 			localStore.participant_id = pid;
 			localStore.snoozed = snoozed;
 			},
@@ -54,7 +55,44 @@ In the app, you simply need to specify the location (i.e., IP address or domain)
 ```
 The only difference between the <strong>saveData</strong> and <strong>saveDataLastPage</strong> functions is that participants will be notified whether their data was sent to the server successfully when the <strong>saveDataLastPage</strong> is called but not when the <strong>saveData</strong> function is called. This ensures that data is being sent to the server as often as possible to ensure that participant data files are as up-to-date as possible, but not annoy participants by notifying them every time their data is sent successfully.
 
-We chose to notify participants when they would naturally expect to receive such confirmation: when they have completed their questionnaire.
+We chose to notify participants when they would naturally expect to receive such confirmation: when they have completed their questionnaire.<br /><br />
+
+For the <strong>Android</strong> version, you will need to add a timeout feature in order to use the Google Server. :
+
+```
+saveDataLastPage:function() {
+	var storage = JSON.stringify(localStore);
+	var storage_save=JSON.parse(storage);
+    $.ajax({
+           type: 'post',
+           url: 'https://script.google.com/macros/s/AKfycbz4pXe1qVfEqgdqfbcxTHAbSU_6JNNctEoYHz4lkR8wj2OJTqFF/exec', 
+           data: storage_save,
+           crossDomain: true,
+           timeout: 120000,
+           success: function (result) {
+           var pid = localStore.participant_id, snoozed = localStore.snoozed, uniqueKey = localStore.uniqueKey,            pause_time=localStore.pause_time;
+           localStore.clear();
+           localStore.participant_id = pid;
+           localStore.snoozed = snoozed;
+           localStore.uniqueKey = uniqueKey;
+           localStore.pause_time = pause_time;
+           $("#question").html("<h3>Your responses have been recorded. Thank you for completing this survey.</h3>");
+           },
+           error: function (request, error, textstatus) {
+                      if (textstatus === "timeout"){
+                                 $("#question").html("<h3>It looks like the server is currently overloaded. Please try resending your data later. Click on the button below, and we'll remind you in 30 minutes to try sending your data again. If problems persist, please contact the researchers (experiencesindailylife@gmail.com).</h3><br><button>Set Data Sending Reminder</button>");
+           $("#question button").click(function () {app.dataSendingNotif();localStore.snoozed=2;console.log("localStore.snoozed is " + localStore.snoozed);});    
+           		}
+           else {
+                      console.log(error);
+                      $("#question").html("<h3>Please try resending data. If problems persist, please contact the researchers (email@email.com).</h3><br><button>Resend data</button>");
+                      $("#question button").click(function () {app.saveDataLastPage();});    
+                }
+           }
+    });
+},
+```
+
 </p>
 <h5>ExperienceSampler HTML File</h5>
 <p>
