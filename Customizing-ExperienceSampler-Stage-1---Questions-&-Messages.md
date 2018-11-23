@@ -3,8 +3,9 @@
 We will use JSON (JavaScript Object Notation) to store survey questions, end-of-questionnaire messages, and participant setup questions. <br />
 
 ### Customizing Questions
-ExperienceSampler can currently support 9 question formats: descriptive text (i.e., instructions), multiple choice, rating scale, checklist, sliding scale, open-ended text, time picker, date picker, and date and time picker. <br />
-<ul>For each question, you will need to specify values for at least <strong>3</strong> of the 6 customization variables:
+ExperienceSampler can currently support 9 question formats: descriptive text (i.e., instructions), multiple choice, rating scale, checklist, sliding scale, open-ended text, time picker, date picker, and date and time picker. <br /><br />
+For each question, you will need to specify values for at least <strong>3</strong> of the 6 customization variables:
+<ul>
 <li><strong>"type"</strong>: this stores the question format. <br />It can be assigned 1 of 9 values: 
 <ul><b>
 <li>instructions</li> 
@@ -26,7 +27,8 @@ ExperienceSampler can currently support 9 question formats: descriptive text (i.
 <li><strong>"labels"</strong>: the labels that participants see for each response. There should a label for every value on your scale or option in your multiple-choice question  (i.e., if you have seven points on your scale, there should be seven label lines).</li>
 </ul>
 <h4>Instruction and Descriptive Text</h4>
-<ul>These questions require values for <b>3</b> customization variables:
+These questions require values for <b>3</b> customization variables:
+<ul>
 <li><strong>"type"</strong>: <strong>"instructions"</strong></li>
 <li><strong>"variableName"</strong>:"variableName"</li>
 <li><strong>"questionPrompt"</strong>: "Input your instructions or descriptive text here"</li>
@@ -54,7 +56,8 @@ Below is an example of an instruction screen: <br />
 </p>
 
 <h4>Rating-Scale Items, Multiple Choice Questions, and Checklist Questions</h4>
-<ul>These questions require values for all <strong>6</strong> customization variables:
+These questions require values for all <strong>6</strong> customization variables:
+<ul>
 <li><strong>"type"</strong>:<strong>"mult1"</strong> (for multiple choice questions and ascending rating scale items)</li>
 <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR <strong>"mult2"</strong>(for descending rating scale items. That is positive numbers on top and negative numbers on the bottom)</li>
 <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR<strong>"checklist"</strong>(for checklist questions)</li> </li>
@@ -103,7 +106,7 @@ Below is an example of an instruction screen: <br />
           "labels": [ 
 		{"label": "label for minimum numerical value of first option for checklist"}, 
 		… 
-		{"label": "label for maximum numerical value of scale or last option for checklist"} 
+		{"label": "label for maximum numerical value of last option for checklist"} 
 		], 
 	},
 ```
@@ -173,6 +176,39 @@ Below is an example of a checklist item:
 			{"label": "Informational support (e.g., gave you advice, offered ideas and suggestions)"},
 			{"label": "Tangible support (e.g., helped you with tasks)"},  
 		]
+	},
+```
+</p>
+<h4>Sliding Scale Items</h4>
+<p>Sliding scale items can only range from 0 to 100</p>
+These questions require values for <strong>5</strong> variables:
+<ul>
+<li><strong>"type"</strong>:<strong>"slider"</strong></li>
+<li><strong>"variableName"</strong>: "the name of the question that should contain no spaces similar to variable names used in SPSS"</li>
+<li><strong>"questionPrompt"</strong>: "the actual wording of the question to be presented to participants"</li>
+<li><strong>"minResponse"</strong>: 0</li>
+<li><strong>"maxResponse"</strong>: 100</li></ul>
+<p>These questions are written in this format: <br \>
+
+```
+	{	
+		"type": "slider", 
+		"variableName": "variableName", 
+		"questionPrompt": "Exact question wording",  
+		"minResponse": minimum numerical value of scale or multiple choice option,  
+		"maxResponse": maximum numerical value of scale or multiple choice option,  
+	}, 
+```
+Below is an example of a sliding scale item: <br />
+```
+ 	{
+		"type": "slider",
+		"variableName": "stressThermometer",
+		"questionPrompt": "Please indicate the amount of stress you are experiencing at the moment by moving the slider up or down. 0
+		means you are experiencing no stress and 100 means you are experiencing the highest amount of stress. You can see the value to the
+		right of the slider.",
+		"minResponse": 0,
+		"maxResponse": 100,
 	},
 ```
 </p>
