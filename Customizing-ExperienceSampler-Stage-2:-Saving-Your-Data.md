@@ -57,7 +57,7 @@ The only difference between the <strong>saveData</strong> and <strong>saveDataLa
 
 We chose to notify participants when they would naturally expect to receive such confirmation: when they have completed their questionnaire.<br /><br />
 
-For the <strong>Android</strong> version, you will need to add a timeout feature in order to use the Google Server. :
+For the <strong>Android</strong> version, you will need to add a timeout feature in order to use the Google Server option. This function will timeout if it is unable to successful send the data to Google, and then it will remind participants to resend the data at a later time. 
 
 ```
 saveDataLastPage:function() {
@@ -70,7 +70,7 @@ saveDataLastPage:function() {
            crossDomain: true,
            timeout: 120000,
            success: function (result) {
-           var pid = localStore.participant_id, snoozed = localStore.snoozed, uniqueKey = localStore.uniqueKey,            pause_time=localStore.pause_time;
+           var pid = localStore.participant_id, snoozed = localStore.snoozed, uniqueKey = localStore.uniqueKey, pause_time=localStore.pause_time;
            localStore.clear();
            localStore.participant_id = pid;
            localStore.snoozed = snoozed;
