@@ -36,7 +36,21 @@ In the app, you simply need to specify the location (i.e., IP address or domain)
 <strong>saveData</strong> and <strong>saveDataLastPage</strong> functions: <br />
 
 ```
-
+	saveData:function() {
+		$.ajax({
+			type: 'post',
+			url: 'IP address or domain name/data_collector.cgi',
+			data: localStore,
+			crossDomain: true,
+			success: function (result) {
+			var pid = localStore.participant_id, snoozed = localStore.snoozed;
+			localStore.clear();
+			localStore.participant_id = pid;
+			localStore.snoozed = snoozed;
+			},
+			error: function (request, error) {console.log(error;} 
+		});
+	}
 ```
 The only difference between the <strong>saveData</strong> and <strong>saveDataLastPage</strong> functions is that participants will be notified whether their data was sent to the server successfully when the <strong>saveDataLastPage</strong> is called but not when the <strong>saveData</strong> function is called. This ensures that data is being sent to the server as often as possible to ensure that participant data files are as up-to-date as possible, but not annoy participants by notifying them every time their data is sent successfully.
 
@@ -50,7 +64,7 @@ We chose to notify participants when they would naturally expect to receive such
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;First, open your index.html file in your <b>www</b> folder. You will see a line that contains <b>Content-Security-Policy</b>. In this line, you will add the additional property of <b>connect-src</b>, followed by the URL of your data collector. Your entire Content-Security-Policy should be: <br \>
 <b>meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: gap: https://ssl.gstatic.com; style-src 'self' 'unsafe-inline'; media-src *; connect-src https://server URL"</b>
 <br \><br \>
-where <b>server URL</b> is the URL of your server.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where <b>server URL</b> is the URL of your server.
 </p>
 
 <h3>Telling ExperienceSampler App to Save the Data</h3>
@@ -59,7 +73,7 @@ In order to save the data to your new database, you need to uncomment the follow
 
 ```
           if (count <= -1) {uniqueRecord = currentQuestion}
-          else {uniqueRecord=uniqueKey + "_" + currentQuestion + "_" + year + "_" + month + "_" + day + "_" + hours + "_" +           minutes + "_" + seconds + "_" + milliseconds;}
+          else {uniqueRecord=uniqueKey + "_" + currentQuestion + "_" + year + "_" + month + "_" + day + "_" + hours + "_" + minutes + "_" + seconds + "_" + milliseconds;}
           localStore[uniqueRecord] = response;
 ```
 </p>
@@ -69,8 +83,8 @@ In order to save the data to your new database, you need to uncomment the follow
 The script on the server will generate a csv file for each participant. To access a specific participant's data, you should enter a URL with the following format: <br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>server address/participant_X_data.csv</strong><br />
 where <br />
-<strong>server address</strong> is either the IP address of the domain address of the server<br />
-and <strong>X</strong> is the participant's ID number<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>server address</strong> is either the IP address of the domain address of the server<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and <strong>X</strong> is the participant's ID number<br />
 Now you can check whether your app is actually saving and sending your data correctly! When you actually collect data from participants, we recommend that you check that data files a data file is created for each participant once the participant has started the study to ensure that there is no error in the data saving functions on the app or the server.
 </p>
 <p>Now you're ready to move on to specifying question branching and skip logic!</p>
