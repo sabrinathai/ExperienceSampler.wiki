@@ -212,3 +212,96 @@ Below is an example of a sliding scale item: <br />
 	},
 ```
 </p>
+<h4>Open-Ended Questions</h4>
+These questions require values for only <strong>3</strong> variables:
+<ul>
+
+<li><strong>variableName</strong>: the name of the question that should contain no spaces similar to variable names used in SPSS</li>
+<li><strong>questionPrompt</strong>: the actual wording of the question to be presented to participants</li>
+</ul>
+<p>These questions are written in this format: <br \>
+
+```
+	{	
+		"type": "text", 
+		"variableName": "variableName", 
+		"questionPrompt": "Exact question wording",  
+	}, 
+```
+Below is an example of an open-ended question: 
+```
+	{
+		"type": "text", 
+		"variableName": "otherContact",
+		"questionPrompt": "Please specify what contact was involved.",
+	},
+```	
+</p>
+<h4>Date and Time Pickers</h4>
+These questions require values for only <strong>3</strong> variables:
+<ul>
+<li><strong>"type"</strong>:<strong>"timePicker"</strong> (for time picker)</li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR <strong>"dateAndTimePicker"</strong>(for the date and time picker)</li>									<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR<strong>"datePicker"</strong>(for the date picker)</li> </li>
+<li><strong>"variableName"</strong>: the name of the question that should contain no spaces similar to variable names used in SPSS</li>
+<li><strong>"questionPrompt"</strong>: the actual wording of the question to be presented to participants</li>
+</ul>
+<p>These questions are written in this format: <br \>
+
+```
+	{	
+		"type": "timePicker", 
+		"variableName": "variableName", 
+		"questionPrompt": "Exact question wording",  
+	}, 
+```
+
+Below is an example of an open-ended question: <br />
+
+```
+	{
+		"type": "timePicker", 
+		"variableName": "wakeTime",
+		"questionPrompt": "Please select the time that you usually wake up.",
+	},
+```
+
+</p>
+
+<h3>Numbering Questions</h3>
+<p>We advice you to number the survey questions as you input the questions into the surveyQuestions JSON. Numbers should start from 0 because JavaScript uses zero-based character numbering (i.e., the first item in a set is called using 0). This will make customizing subsequent functions like skip logic and question branching in the app easier. We recommend commenting out the survey number using this format: <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>/*question number*/ (e.g., /*0*/)</strong>. <br />
+We have provided an example of how to number questions above when we provided the format for rating-scale items and multiple-choice questions.</p>
+
+<h3>Customizing Last Page</h3>
+<p>You can also customize what message participants are presented with once they complete their questionnaire. If you plan on using the snooze function, we recommend you create one message for when participants complete the questionnaire and another for when participants hit the snooze button.<br />
+There is only one variable for the last page, <strong>message</strong>, and is written using this format:<br /></p>
+
+```
+var lastPage = [ 
+	{
+		"message": "Last page message" 
+	},
+	… 
+	]; 
+```
+Again, when referencing these message later in the app, you should remember that the first message is referred to as 0 not 1 because of zero-based character numbering.</p>
+
+<h3>Customizing Participant Setup Questions</h3>
+<p>We recommend that the first question ask for the participant's ID number to tag the participant's responses. The next questions will be used to schedule the notifications (i.e., determine when participants will be signaled to complete surveys) for each day based on the participant's schedule. The nature of these questions will differ depending on the type of experience sampling design being used.
+
+If you are using a <strong>signal-contingent design</strong>, participant setup questions should be used to establish the time period in which participants will receive signals (i.e., the daily data collection period). <br />
+Two questions are needed to establish the daily data collection period:
+<ul>
+<li>One question for the start of the data collection period</li>
+<li>One question for the end of the data collection period</li>
+</ul> 
+You can use the <strong>time picker question format</strong> for these questions.<br /><br />
+If you are using an <strong>interval-contingent design</strong> (such as daily diaries), participant setup questions should be used to determine the specific times when participants need to complete the questionnaire (e.g., when they wake up, right after dinner, or when they go to bed). <br />
+<ul>
+<li>For each specific time points, you will need one question to establish schedule a signal. </li>
+</ul>
+Again, you can use one of the date and time picker question formats. <br /><br /></p>
+<h4>Participant Setup Question Numbering</h4>
+<p>The participant setup questions precede the first question of the survey and are thus referred to using <strong>negative numbers</strong> with the last question in participant setup being referred to as -1 (e.g., if you have 8 questions in the participant setup, the first participant setup question would be referred to as -8).</p>
+
+<p>Now you're ready to move on to testing your app on a smartphone emulator!</p>
