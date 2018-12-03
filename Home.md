@@ -1,10 +1,9 @@
 Welcome to the ExperienceSampler wiki!
 
 <p>In this Experience Sampler customization tutorial, we will show you how to customize Experience Sampler's functions to meet your study needs. <br /><br />
-All the changes you will make are to the JavaScript file in the <strong>www folder you see when you open your app folder</strong> (click <a href="https://github.com/sabrinathai/ExperienceSampler/blob/master/ExperienceSampler%20Template%20Files/ExperienceSampler%20Template%20files%20for%20Android/js/index.js" target="blank_">here</a> for the Android JavaScript file and<a href="https://github.com/sabrinathai/ExperienceSampler/blob/master/ExperienceSampler%20Template%20Files/ExperienceSampler%20Template%20files%20for%20iOS/js/index.js" target="blank_">here</a> for the iOS JavaScript file). <strong>Do <u>NOT</u> edit the www folder that is <u>inside</u> the platform > android or platform > ios folder.</strong> 
-When you run the `cordova run` or `cordova build`
-or `cordova build` 
-commands, cordova will copy the files from the www folder into the www folder in the platform > android or platform >ios folder. <br /><br />
+All the changes you will make are to the JavaScript file in the <strong>www folder you see when you open your app folder</strong> (click <a href="https://github.com/sabrinathai/ExperienceSampler/blob/master/ExperienceSampler%20Template%20Files/ExperienceSampler%20Template%20files%20for%20Android/js/index.js" target="blank_">here</a> for the Android JavaScript file and <a href="https://github.com/sabrinathai/ExperienceSampler/blob/master/ExperienceSampler%20Template%20Files/ExperienceSampler%20Template%20files%20for%20iOS/js/index.js" target="blank_">here</a> for the iOS JavaScript file). <strong>Do <u>NOT</u> edit the www folder that is <u>inside</u> the platform > android or platform > ios folder.</strong> 
+
+When you run the `cordova run` or `cordova build` commands, cordova will copy the files from the www folder into the www folder in the platform > android or platform >ios folder. <br /><br />
 In the HTML file, the only lines you need to be edit are <strong>lines 61-62</strong>; you just have to copy and paste the URL of your data collector in these lines. You can change the <a href="https://github.com/sabrinathai/ExperienceSampler/blob/master/ExperienceSampler%20Template%20Files/ExperienceSampler%20Template%20files%20for%20iOS/css/index.css" target="blank_">CSS</a> file if you want to change the appearance of the app.
 (Please see this <a href="http://www.w3schools.com/css/" target="blank_">W3School's tutorial</a> about CSS). <br /><br />
 We have divided the customization procedure into five stages (see below). After completing each customization stage,
