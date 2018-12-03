@@ -14,7 +14,7 @@ you should test the code using the appropriate emulator. By dividing the customi
 <h2><a href="https://github.com/sabrinathai/ExperienceSampler/wiki/Customizing-ExperienceSampler-Stage-1:--Questions-&-Messages">Stage 1 - Questions and Messages</a></h2>
 <p>Learn how to customize your survey questions, end-of-questionnaire messages, and participant setup questions.</p>
 
-<h2><a href="">Testing the App</a></h2>
+<h2><a href="">Testing the App - NOT YET AVAILABLE</a></h2>
 <p>It's important to test your app after each customization stage. Learn how to test your app on a smartphone emulator.</p>
 
 <h2><a href="https://github.com/sabrinathai/ExperienceSampler/wiki/Customizing-ExperienceSampler-Stage-2:-Saving-Your-Data">Stage 2 - Saving the Data</a></h2>
@@ -26,5 +26,5 @@ you should test the code using the appropriate emulator. By dividing the customi
 <h2><a href="https://github.com/sabrinathai/ExperienceSampler/wiki/Customizing-ExperienceSampler-Stage-4:-Customizing-the-Snooze-Function">Stage 4 - Snooze Function</a></h2>
 <p>Implement a snooze function to remind participants to complete questionnaires at a later time if they are currently busy.</p>
 
-<h2><a href="">Stage 5 - Scheduling Notifications</a></h2>
+<h2><a href="">Stage 5 - Scheduling Notifications - NOT YET AVAILABLE</a></h2>
 <p>Schedule your signals for either a signal-contingent design (with random or fixed intervals) or an interval-contingent design.</p>
