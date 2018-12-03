@@ -23,7 +23,7 @@ you should test the code using the appropriate emulator. By dividing the customi
 <h2><a href="https://github.com/sabrinathai/ExperienceSampler/wiki/Customizing-ExperienceSampler-Stage-3:-Specifying-Question-Logic-and-Piped-Text">Stage 3 - Advanced Survey Features</a></h2>
 <p>In this stage, you'll learn how to implement skip logic, question branching, and piped text for your questionnaire.</p>
 
-<h2><a href="">Stage 4 - Snooze Function</a></h2>
+<h2><a href="https://github.com/sabrinathai/ExperienceSampler/wiki/Customizing-ExperienceSampler-Stage-4:-Customizing-the-Snooze-Function">Stage 4 - Snooze Function</a></h2>
 <p>Implement a snooze function to remind participants to complete questionnaires at a later time if they are currently busy.</p>
 
 <h2><a href="">Stage 5 - Scheduling Notifications</a></h2>
