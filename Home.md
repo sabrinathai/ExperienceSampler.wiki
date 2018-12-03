@@ -1,4 +1,4 @@
-****** DISCLAIMER: This wiki is still a work in progress. For missing pages, please refer to the original tutorial on the ExperienceSampler website. ******
+********** DISCLAIMER: This wiki is still a work in progress. For missing pages, please refer to the original tutorial on the ExperienceSampler website. **********
 
 Welcome to the ExperienceSampler wiki!
 
