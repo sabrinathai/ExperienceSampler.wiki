@@ -1,3 +1,5 @@
+****** DISCLAIMER: This wiki is still a work in progress. For missing pages, please refer to the original tutorial on the ExperienceSampler website. ******
+
 Welcome to the ExperienceSampler wiki!
 
 <p>In this Experience Sampler customization tutorial, we will show you how to customize Experience Sampler's functions to meet your study needs. <br /><br />
