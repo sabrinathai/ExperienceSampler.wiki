@@ -38,6 +38,9 @@ where <br />
 <strong>Z</strong> is the question index of the question that the questionnaire should skip to if "other" is <strong>NOT</strong> chosen <br />
 <strong>A</strong> is the question index of the question that the app should skip to so participants can specify what they meant by "other"<br /></p>
 
+## PUT EXAMPLE OF SKIP LOGIC HERE
+
+
 <h4>Skip Logic for Checklist Questions</h4>
 <p>The response for a checklist question is saved as a string of the list of the responses selected. To implement skip logic for checklist responses, you will need to use the <b>indexOf</b> function to determine whether the response option is in the string of responses selected. The <strong>indexOf</strong> tells you the position of a specific value in a string with 0 being the first position, 1 being the second position, and so forth. <br />
 If you want to display a question if a participant selected a specific response in the checklist, the <b>if</b> statement would look like this<br />
